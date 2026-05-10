@@ -1,0 +1,52 @@
+agent:
+  name: ReactAgent
+  description: >
+    A ReAct (Reasoning + Acting) agent built with Microsoft Semantic Kernel.
+    It iteratively Thinks, Acts with tools, and Observes results to answer queries.
+  version: "1.0.0"
+
+model:
+  provider: azure_openai          # options: azure_openai | openai
+  deployment: gpt-4o              # Azure deployment name or OpenAI model id
+  api_version: "2024-08-01-preview"
+  temperature: 0.0
+  max_tokens: 4096
+
+react:
+  max_iterations: 10
+  stop_sequence: "Final Answer:"
+  thought_prefix: "Thought:"
+  action_prefix: "Action:"
+  action_input_prefix: "Action Input:"
+  observation_prefix: "Observation:"
+
+tools:
+  - name: web_search
+    enabled: true
+    description: Search the web for up-to-date information.
+    max_results: 5
+
+  - name: calculator
+    enabled: true
+    description: Evaluate mathematical expressions safely.
+
+  - name: wikipedia
+    enabled: true
+    description: Fetch a Wikipedia article summary for a given topic.
+
+  - name: datetime
+    enabled: true
+    description: Return the current UTC date and time.
+
+  - name: weather
+    enabled: false                # set to true and add API key to use
+    description: Get current weather for a city.
+    api_key_env: WEATHER_API_KEY
+
+memory:
+  type: in_memory                 # options: in_memory | redis | cosmosdb
+  max_history: 20
+
+logging:
+  level: INFO                     # DEBUG | INFO | WARNING | ERROR
+  format: "%(asctime)s | %(levelname)s | %(message)s"
